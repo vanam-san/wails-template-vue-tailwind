@@ -4,6 +4,12 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-04
+
+### Added
+
+- Add repository agent instructions and generated architecture, technical history, dependency inventory, and release documentation.
+
 ## [1.2.0] - 2026-11-24
 
 ### Added
@@ -44,7 +50,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 - Prepare Git archives and pass app paths using native paths on Windows CI.
 
-[Unreleased]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.2.0...master
+[Unreleased]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.2.1...master
+[1.2.1]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/vanam-san/wails-template-vue-tailwind/releases/tag/v1.0.0
