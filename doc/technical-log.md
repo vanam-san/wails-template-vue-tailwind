@@ -1,30 +1,48 @@
 # Generated technical log
 
-All 16 commits available from repository refs and HEAD are listed newest first,
+All 20 commits available from repository refs and HEAD are covered newest first,
 after the uncommitted working-tree snapshot.
 The checkout is not shallow. The last entry is the root commit.
 
+Three commits on the merged `feat/shadcn-vue-components` branch are pre-merge
+copies and are not listed separately. ba8b1cf74e21de0fabfc68a32c4e5ac390f662a2
+and d9eb4e41af856a527c629d3f0522437644b9281a were rebase-merged into `master`
+as the two commits below. 65b98d2 is the first version of the release
+preparation snapshot.
+
 Git status codes use the format from git diff-tree. A means added, M means modified, and D means deleted.
 
-## Working-tree snapshot: dependency security fixes
+## Working-tree snapshot: v1.3.0 release preparation
+
+Sets the template version to v1.3.0, points the README release link and
+initialization tag at v1.3.0, moves the unreleased changelog entries into a
+dated 1.3.0 section, and adds the release to the generated release log. The
+commit ID is assigned after this file is written.
+
+- M CHANGELOG.md
+- M README.md
+- M doc/releases.md
+- M doc/technical-log.md
+- M docs/COMPATIBILITY.md
+- M template.yaml
+
+## b6a2438dc7267762c2918315f8d7d1d3bf902a3e
 
 Moves CI and the Docker toolchain from Go 1.26.11 to 1.26.12 for standard
 library `net/http` fixes reported by govulncheck. Overrides the transitive
 lint-tool dependencies cross-spawn and minimatch to patched versions so that
-`bun audit` passes. Direct dependency versions are unchanged. The commit ID is
-assigned after this file is written. Reconcile this entry from Git on the next
-refresh.
+`bun audit` passes. Direct dependency versions are unchanged.
 
-- M .github/workflows/ci.yml
-- M CHANGELOG.md
-- M doc/technical-log.md
-- M doc/technology-stack.md
-- M docker/Dockerfile
-- M docs/COMPATIBILITY.md
-- M frontend/bun.lock
-- M frontend/package.json
+- `M` `.github/workflows/ci.yml`
+- `M` `CHANGELOG.md`
+- `M` `doc/technical-log.md`
+- `M` `doc/technology-stack.md`
+- `M` `docker/Dockerfile`
+- `M` `docs/COMPATIBILITY.md`
+- `M` `frontend/bun.lock`
+- `M` `frontend/package.json`
 
-## ba8b1cf74e21de0fabfc68a32c4e5ac390f662a2
+## b35babb253ddd10950e196746ee0231decebb8ed
 
 Adds the shadcn-vue Field, Item, and Separator components with the 2.9.0 CLI
 and uses them in place of hand-styled form fields, list rows, preview panels,
