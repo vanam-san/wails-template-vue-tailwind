@@ -1,6 +1,6 @@
 # Compatibility and dependency maintenance
 
-This matrix applies to template release `v1.2.1`.
+This matrix applies to template release `v1.3.0`.
 
 ## Toolchain
 

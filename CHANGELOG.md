@@ -4,6 +4,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Changed
 
 - Build the starter views entirely from shadcn-vue components. Add the Field, Item, and Separator components, and use them for form fields, list rows, preview panels, and dividers.
@@ -60,7 +62,8 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 - Prepare Git archives and pass app paths using native paths on Windows CI.
 
-[Unreleased]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.2.1...master
+[Unreleased]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.3.0...master
+[1.3.0]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/vanam-san/wails-template-vue-tailwind/compare/v1.0.0...v1.1.0
