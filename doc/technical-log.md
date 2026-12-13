@@ -1,32 +1,49 @@
 # Generated technical log
 
-All 15 commits available from repository refs and HEAD are listed newest first,
+All 16 commits available from repository refs and HEAD are listed newest first,
 after the uncommitted working-tree snapshot.
 The checkout is not shallow. The last entry is the root commit.
 
 Git status codes use the format from git diff-tree. A means added, M means modified, and D means deleted.
 
-## Working-tree snapshot: shadcn-vue layout components
+## Working-tree snapshot: dependency security fixes
+
+Moves CI and the Docker toolchain from Go 1.26.11 to 1.26.12 for standard
+library `net/http` fixes reported by govulncheck. Overrides the transitive
+lint-tool dependencies cross-spawn and minimatch to patched versions so that
+`bun audit` passes. Direct dependency versions are unchanged. The commit ID is
+assigned after this file is written. Reconcile this entry from Git on the next
+refresh.
+
+- M .github/workflows/ci.yml
+- M CHANGELOG.md
+- M doc/technical-log.md
+- M doc/technology-stack.md
+- M docker/Dockerfile
+- M docs/COMPATIBILITY.md
+- M frontend/bun.lock
+- M frontend/package.json
+
+## ba8b1cf74e21de0fabfc68a32c4e5ac390f662a2
 
 Adds the shadcn-vue Field, Item, and Separator components with the 2.9.0 CLI
 and uses them in place of hand-styled form fields, list rows, preview panels,
 and dividers in the starter views. Refreshes the README screenshots from the
 Linux development desktop. Dependency versions and the stylesheet are
-unchanged. The commit ID is assigned after this file is written. Reconcile
-this entry from Git on the next refresh.
+unchanged.
 
-- M CHANGELOG.md
-- M README.md
-- M doc/technical-log.md
-- M docs/screenshots/checklist.jpg
-- A docs/screenshots/components.jpg
-- A docs/screenshots/starter.jpg
-- A frontend/src/components/ui/field/
-- A frontend/src/components/ui/item/
-- A frontend/src/components/ui/separator/
-- M frontend/src/views/ChecklistView.vue
-- M frontend/src/views/ComponentsView.vue
-- M frontend/src/views/HomeView.vue
+- `M` `CHANGELOG.md`
+- `M` `README.md`
+- `M` `doc/technical-log.md`
+- `M` `docs/screenshots/checklist.jpg`
+- `A` `docs/screenshots/components.jpg`
+- `A` `docs/screenshots/starter.jpg`
+- `A` `frontend/src/components/ui/field/` (11 files)
+- `A` `frontend/src/components/ui/item/` (11 files)
+- `A` `frontend/src/components/ui/separator/` (2 files)
+- `M` `frontend/src/views/ChecklistView.vue`
+- `M` `frontend/src/views/ComponentsView.vue`
+- `M` `frontend/src/views/HomeView.vue`
 
 ## 43ceda447ac9abe1b945fcd2e3c39e09272a5444
 

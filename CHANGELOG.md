@@ -9,6 +9,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Build the starter views entirely from shadcn-vue components. Add the Field, Item, and Separator components, and use them for form fields, list rows, preview panels, and dividers.
 - Refresh the README screenshots and add views of the Starter and Components tabs.
 
+### Security
+
+- Use Go 1.26.12 in CI and Docker to pick up `net/http` fixes reported by govulncheck.
+- Override the transitive lint-tool dependencies cross-spawn and minimatch to patched versions reported by `bun audit`.
+
 ## [1.2.1] - 2026-12-04
 
 ### Added

@@ -4,7 +4,7 @@
 
 | Component | Version or constraint | Source |
 | --- | --- | --- |
-| Go | 1.26.0 in the generated module and 1.26.11 in CI and Docker | [Go module template](../go.mod.tmpl), [CI](../.github/workflows/ci.yml), [Dockerfile](../docker/Dockerfile) |
+| Go | 1.26.0 in the generated module and 1.26.12 in CI and Docker | [Go module template](../go.mod.tmpl), [CI](../.github/workflows/ci.yml), [Dockerfile](../docker/Dockerfile) |
 | Wails | CLI v3.1.0 in CI and Docker. The generated Go requirement uses the initializer's Wails version or a configured local replacement. | [Go module template](../go.mod.tmpl), [CI](../.github/workflows/ci.yml), [Dockerfile](../docker/Dockerfile) |
 | Bun | 1.4.5 | [Frontend manifest](../frontend/package.json), [Dockerfile](../docker/Dockerfile) |
 | Node.js | ^24.0.0 or ^26.0.0 declared. CI and Docker select 26.x without a patch pin. | [Frontend manifest](../frontend/package.json), [CI](../.github/workflows/ci.yml), [Dockerfile](../docker/Dockerfile) |
@@ -12,7 +12,7 @@
 | shadcn-vue CLI | 2.9.0 in the on-demand component generation command. The starter ships component source and a local stylesheet. | [Development guide](../docs/DEVELOPMENT.md), [stylesheet](../frontend/src/vendor/shadcn-vue.css) |
 | Dependency checks | govulncheck v1.10.0, Syft v1.57.2, and Bun's bundled audit command | [CI](../.github/workflows/ci.yml) |
 | Template schema validation | check-jsonschema 0.35.0. CI retrieves the schema at the Wails CLI tag. | [CI](../.github/workflows/ci.yml) |
-| Docker base images | node:26-trixie-slim, oven/bun:1.4.5, golang:1.26.11-trixie. Image digests are unspecified. | [Dockerfile](../docker/Dockerfile) |
+| Docker base images | node:26-trixie-slim, oven/bun:1.4.5, golang:1.26.12-trixie. Image digests are unspecified. | [Dockerfile](../docker/Dockerfile) |
 | Linux desktop and packaging | GTK 4 and WebKitGTK 6.0 APIs. NSIS, noVNC, Xvfb, and the other apt packages use the available Debian versions. | [Dockerfile](../docker/Dockerfile), [Compose](../compose.yml) |
 | CI runners | ubuntu-24.04, windows-latest, and macos-latest. Runner image revisions are unspecified. | [CI](../.github/workflows/ci.yml) |
 
@@ -38,7 +38,9 @@ the tag at run time.
 The [manifest](../frontend/package.json) declares exact versions for every
 direct dependency. The resolved versions below come from the
 [Bun lockfile](../frontend/bun.lock), which also records the full transitive
-graph and platform-specific packages.
+graph and platform-specific packages. The manifest also overrides two
+transitive lint-tool dependencies to patched versions: cross-spawn 7.1.2 and
+minimatch 11.0.13.
 
 | Scope | Package | Declared | Resolved |
 | --- | --- | --- | --- |
