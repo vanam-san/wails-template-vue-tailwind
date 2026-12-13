@@ -19,6 +19,15 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemSeparator,
+} from '@/components/ui/item'
 import { Label } from '@/components/ui/label'
 import { Progress } from '@/components/ui/progress'
 import {
@@ -95,36 +104,39 @@ function setAll(done: boolean) {
           >
         </CardHeader>
         <CardContent>
-          <ul class="divide-y divide-border rounded-lg border border-border">
-            <li
-              v-for="task in tasks"
-              :key="task.id"
-              class="flex items-start gap-3 px-3 py-3"
-            >
-              <Checkbox
-                :id="task.id"
-                v-model="task.done"
-                class="mt-0.5"
-                :aria-describedby="`${task.id}-detail`"
-              />
-              <div class="min-w-0 flex-1">
-                <Label :for="task.id">{{ task.title }}</Label>
-                <p
-                  :id="`${task.id}-detail`"
-                  class="mt-1 text-xs leading-relaxed text-muted-foreground"
-                >
-                  {{ task.description }}
-                </p>
-              </div>
-              <Badge
-                :variant="task.done ? 'secondary' : 'outline'"
-                class="shrink-0"
-              >
-                <Check v-if="task.done" aria-hidden="true" />
-                {{ task.done ? 'Done' : 'Open' }}
-              </Badge>
-            </li>
-          </ul>
+          <ItemGroup
+            aria-label="Release tasks"
+            class="gap-0 rounded-lg border border-border"
+          >
+            <template v-for="(task, index) in tasks" :key="task.id">
+              <!-- Decorative divider so the list only exposes list items. -->
+              <ItemSeparator v-if="index > 0" role="none" class="my-0" />
+              <Item role="listitem" class="items-start gap-3 rounded-none py-3">
+                <ItemMedia class="mt-0.5">
+                  <Checkbox
+                    :id="task.id"
+                    v-model="task.done"
+                    :aria-describedby="`${task.id}-detail`"
+                  />
+                </ItemMedia>
+                <ItemContent class="min-w-0">
+                  <Label :for="task.id">{{ task.title }}</Label>
+                  <ItemDescription
+                    :id="`${task.id}-detail`"
+                    class="text-xs leading-relaxed"
+                  >
+                    {{ task.description }}
+                  </ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <Badge :variant="task.done ? 'secondary' : 'outline'">
+                    <Check v-if="task.done" aria-hidden="true" />
+                    {{ task.done ? 'Done' : 'Open' }}
+                  </Badge>
+                </ItemActions>
+              </Item>
+            </template>
+          </ItemGroup>
           <div class="mt-5 flex flex-wrap gap-2">
             <Button type="button" :disabled="allDone" @click="setAll(true)">
               <ListChecks aria-hidden="true" />

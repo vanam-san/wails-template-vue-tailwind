@@ -21,7 +21,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import { Label } from '@/components/ui/label'
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+} from '@/components/ui/field'
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemHeader,
+  ItemTitle,
+} from '@/components/ui/item'
 import {
   Select,
   SelectContent,
@@ -29,6 +41,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import { Separator } from '@/components/ui/separator'
 import { Switch } from '@/components/ui/switch'
 
 const deliveryOptions = [
@@ -84,26 +97,25 @@ function reset() {
         </CardHeader>
 
         <CardContent class="space-y-5">
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <Label for="notifications">Enable notifications</Label>
-              <p
-                id="notifications-hint"
-                class="mt-1 text-sm text-muted-foreground"
-              >
+          <Field orientation="horizontal" class="justify-between gap-4">
+            <FieldContent>
+              <FieldLabel for="notifications">Enable notifications</FieldLabel>
+              <FieldDescription id="notifications-hint">
                 Show a notification in the preview.
-              </p>
-            </div>
+              </FieldDescription>
+            </FieldContent>
             <Switch
               id="notifications"
               v-model="notifications"
               aria-describedby="notifications-hint"
               @update:model-value="saved = false"
             />
-          </div>
+          </Field>
 
-          <div class="space-y-2 border-t border-border pt-4">
-            <Label for="delivery">Delivery schedule</Label>
+          <Separator />
+
+          <Field :data-disabled="!notifications || undefined">
+            <FieldLabel for="delivery">Delivery schedule</FieldLabel>
             <Select
               v-model="delivery"
               :disabled="!notifications"
@@ -122,21 +134,27 @@ function reset() {
                 </SelectItem>
               </SelectContent>
             </Select>
-          </div>
+          </Field>
 
-          <div class="flex items-center gap-2.5">
+          <Field
+            orientation="horizontal"
+            class="gap-2.5"
+            :data-disabled="!notifications || undefined"
+          >
             <Checkbox
               id="include-summary"
               v-model="includeSummary"
               :disabled="!notifications"
               @update:model-value="saved = false"
             />
-            <Label for="include-summary">Include a short summary</Label>
-          </div>
+            <FieldLabel for="include-summary"
+              >Include a short summary</FieldLabel
+            >
+          </Field>
 
-          <div
-            class="flex flex-wrap items-center gap-2 border-t border-border pt-4"
-          >
+          <Separator />
+
+          <div class="flex flex-wrap items-center gap-2">
             <!-- as-child lets the existing button handle dialog trigger behavior. -->
             <Dialog>
               <DialogTrigger as-child>
@@ -193,24 +211,22 @@ function reset() {
           <CardDescription>Example notification</CardDescription>
         </CardHeader>
         <CardContent aria-live="polite">
-          <div
-            v-if="notifications"
-            class="rounded-lg border border-border bg-muted p-4"
-          >
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-semibold">Project activity</span>
+          <Item v-if="notifications" variant="outline" class="bg-muted p-4">
+            <ItemHeader class="flex-wrap">
+              <ItemTitle class="font-semibold">Project activity</ItemTitle>
               <Badge variant="outline">{{ deliveryLabel }}</Badge>
-            </div>
-            <p v-if="includeSummary" class="mt-2 text-muted-foreground">
-              A short summary of changes appears here.
-            </p>
-          </div>
-          <p
-            v-else
-            class="rounded-lg border border-border bg-muted p-4 text-muted-foreground"
-          >
-            Notifications are off.
-          </p>
+            </ItemHeader>
+            <ItemContent v-if="includeSummary">
+              <ItemDescription>
+                A short summary of changes appears here.
+              </ItemDescription>
+            </ItemContent>
+          </Item>
+          <Item v-else variant="outline" class="bg-muted p-4">
+            <ItemContent>
+              <ItemDescription>Notifications are off.</ItemDescription>
+            </ItemContent>
+          </Item>
         </CardContent>
       </Card>
     </div>

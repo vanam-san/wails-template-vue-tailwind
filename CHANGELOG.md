@@ -4,6 +4,11 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+### Changed
+
+- Build the starter views entirely from shadcn-vue components. Add the Field, Item, and Separator components, and use them for form fields, list rows, preview panels, and dividers.
+- Refresh the README screenshots and add views of the Starter and Components tabs.
+
 ## [1.2.1] - 2026-12-04
 
 ### Added

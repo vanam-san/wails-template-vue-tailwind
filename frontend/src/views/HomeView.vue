@@ -16,14 +16,21 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import { Item, ItemContent, ItemGroup, ItemTitle } from '@/components/ui/item'
+import { Separator } from '@/components/ui/separator'
 import { useGreeting } from '@/composables/useGreeting'
 import { greet } from '@/services/greet'
 
 // Supply the Wails-backed call to the composable that owns form state.
 const { name, greeting, error, status, submit } = useGreeting(greet)
 const stack = ['Wails v3', 'Vue 3', 'TypeScript', 'Tailwind CSS']
+const bridgeSteps = [
+  { label: 'Vue form', code: false },
+  { label: 'Generated Wails binding', code: false },
+  { label: 'GreetService.Greet', code: true },
+]
 const statusLabels = {
   idle: 'Awaiting first call',
   pending: 'Calling Go',
@@ -72,8 +79,8 @@ const statusLabels = {
         <CardContent>
           <!-- Keep the webview on this page when the form is submitted. -->
           <form class="space-y-4" @submit.prevent="submit">
-            <div class="space-y-2">
-              <Label for="name">Your name</Label>
+            <Field :data-invalid="!!error || undefined">
+              <FieldLabel for="name">Your name</FieldLabel>
               <Input
                 id="name"
                 v-model="name"
@@ -85,15 +92,10 @@ const statusLabels = {
                 :aria-invalid="!!error"
                 :aria-describedby="error ? 'greet-error' : undefined"
               />
-              <p
-                v-if="error"
-                id="greet-error"
-                role="alert"
-                class="text-sm text-destructive"
-              >
+              <FieldError v-if="error" id="greet-error">
                 {{ error }}
-              </p>
-            </div>
+              </FieldError>
+            </Field>
             <Button type="submit" :disabled="status === 'pending'">
               <LoaderCircle
                 v-if="status === 'pending'"
@@ -105,19 +107,19 @@ const statusLabels = {
             </Button>
           </form>
 
-          <div
-            class="mt-6 rounded-lg border border-border bg-muted px-4 py-3.5"
-          >
-            <h2 class="text-xs font-semibold text-muted-foreground">
-              Go response
-            </h2>
-            <p
-              role="status"
-              class="mt-2 wrap-anywhere font-mono text-sm leading-relaxed"
-            >
-              {{ greeting || 'No response yet.' }}
-            </p>
-          </div>
+          <Item variant="muted" class="mt-6 px-4 py-3.5">
+            <ItemContent>
+              <h2 class="text-xs font-semibold text-muted-foreground">
+                Go response
+              </h2>
+              <p
+                role="status"
+                class="wrap-anywhere font-mono text-sm leading-relaxed"
+              >
+                {{ greeting || 'No response yet.' }}
+              </p>
+            </ItemContent>
+          </Item>
         </CardContent>
       </Card>
 
@@ -132,20 +134,22 @@ const statusLabels = {
           <CardDescription>How your request reaches Go.</CardDescription>
         </CardHeader>
         <CardContent>
-          <ol class="space-y-2 text-sm">
-            <li class="rounded-md border border-border px-3 py-2.5 font-medium">
-              Vue form
-            </li>
-            <li class="rounded-md border border-border px-3 py-2.5 font-medium">
-              Generated Wails binding
-            </li>
-            <li class="rounded-md border border-border px-3 py-2.5 font-mono">
-              GreetService.Greet
-            </li>
-          </ol>
-          <div
-            class="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4 text-sm"
-          >
+          <ItemGroup aria-label="Request path" class="gap-2">
+            <Item
+              v-for="step in bridgeSteps"
+              :key="step.label"
+              variant="outline"
+              role="listitem"
+            >
+              <ItemContent>
+                <ItemTitle :class="{ 'font-mono font-normal': step.code }">
+                  {{ step.label }}
+                </ItemTitle>
+              </ItemContent>
+            </Item>
+          </ItemGroup>
+          <Separator class="mt-5" />
+          <div class="mt-4 flex items-center justify-between gap-3 text-sm">
             <span class="text-muted-foreground">Status</span>
             <span
               role="status"
