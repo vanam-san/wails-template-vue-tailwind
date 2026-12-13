@@ -18,9 +18,13 @@ Open the [v1.2.1 release](https://github.com/vanam-san/wails-template-vue-tailwi
 2. Open **Components**, change the notification schedule, then select **Review preferences** and **Confirm**. The preview updates as you change the controls.
 3. Open **Checklist** and check off a task to update the progress bar. Use the theme button in the header to switch between light and dark mode.
 
-## Screenshot
+## Screenshots
 
-![Wails Vue Starter on Windows with two of four checklist tasks complete in dark mode](docs/screenshots/checklist.jpg)
+![Wails Vue Starter in dark mode showing a successful greeting from the Go service](docs/screenshots/starter.jpg)
+
+![Components view in dark mode with notifications enabled and a summary in the preview](docs/screenshots/components.jpg)
+
+![Checklist view in dark mode with two of four tasks complete](docs/screenshots/checklist.jpg)
 
 ## Create your own app
 
