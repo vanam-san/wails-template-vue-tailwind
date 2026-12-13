@@ -1,6 +1,6 @@
 FROM node:26-trixie-slim AS node
 FROM oven/bun:1.4.5 AS bun
-FROM golang:1.26.11-trixie AS toolchain
+FROM golang:1.26.12-trixie AS toolchain
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun

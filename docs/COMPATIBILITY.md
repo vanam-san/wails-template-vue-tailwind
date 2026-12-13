@@ -7,7 +7,7 @@ This matrix applies to template release `v1.2.1`.
 | Component | Template requirement | CI baseline |
 | --- | --- | --- |
 | Wails | Wails v3 with matching Go module, CLI, and `@wailsio/runtime` versions | 3.1.0 |
-| Go | 1.26.0 minimum in the generated module | 1.26.11 in native CI and Docker |
+| Go | 1.26.0 minimum in the generated module | 1.26.12 in native CI and Docker |
 | Bun | Use the `packageManager` pin in `frontend/package.json` and commit `frontend/bun.lock` | 1.4.5 in native CI and Docker |
 | Node.js | 24.x or 26.x per the frontend manifest | 26.x in native CI and Docker. 24.x is declared compatible. |
 | Frontend | Vue 3, Vite 8, TypeScript 5.9, Tailwind CSS 4 | Exact resolved versions are in `frontend/bun.lock`. |
