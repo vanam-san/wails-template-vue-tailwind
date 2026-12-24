@@ -31,8 +31,25 @@ Docker Compose runs the Linux desktop in Xvfb and exposes it through noVNC.
 The browser viewer carries window pixels and input. Vite and Wails IPC stay
 inside the container.
 
-Sources include the [Go entry point](../main.go.tmpl), [Go service](../greetservice.go),
-[Vue app](../frontend/src/App.vue), [greeting composable](../frontend/src/composables/useGreeting.ts),
-[wrapper template](../frontend/src/services/greet.ts.tmpl), [Vite configuration](../frontend/vite.config.ts),
-and [Compose configuration](../compose.yml). See the [architecture guide](../docs/ARCHITECTURE.md)
+Sources include the [Go entry point](../../main.go.tmpl), [Go service](../../greetservice.go),
+[Vue app](../../frontend/src/App.vue), [greeting composable](../../frontend/src/composables/useGreeting.ts),
+[wrapper template](../../frontend/src/services/greet.ts.tmpl), [Vite configuration](../../frontend/vite.config.ts),
+and [Compose configuration](../../compose.yml). See the [architecture guide](../ARCHITECTURE.md)
 for a source map and greeting walkthrough.
+
+## Documentation site
+
+The site in `website/` is separate from the desktop app.
+
+```mermaid
+flowchart LR
+    Docs["docs/, changelog, contributing, and security Markdown"] --> Sync["website/scripts/sync-docs.mjs"]
+    Sync --> Site["Astro Starlight build"]
+    Pages["Home, setup, and feature pages in website/src/content/docs"] --> Site
+    Vars["Umami repository variables"] -.->|optional| Site
+    Site -->|docs.yml on master| Host["GitHub Pages"]
+```
+
+Sources include the [sync script](../../website/scripts/sync-docs.mjs),
+[site configuration](../../website/astro.config.mjs), [head component](../../website/src/components/Head.astro),
+and [documentation workflow](../../.github/workflows/docs.yml).

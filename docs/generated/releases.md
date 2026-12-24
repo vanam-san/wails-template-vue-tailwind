@@ -1,7 +1,7 @@
 # Generated release log
 
 Release versions come from local Git tags. Dates are recorded in the
-[changelog](../CHANGELOG.md) and agree with the tag dates.
+[changelog](../../CHANGELOG.md) and agree with the tag dates.
 
 | Version | Release date | Summary |
 | --- | --- | --- |

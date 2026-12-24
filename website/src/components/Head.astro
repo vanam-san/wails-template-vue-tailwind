@@ -1,0 +1,31 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro'
+
+const scriptUrl = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL
+const websiteId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID
+const hostname = Astro.site?.hostname
+
+if (Boolean(scriptUrl) !== Boolean(websiteId)) {
+  throw new Error(
+    'Set both PUBLIC_UMAMI_SCRIPT_URL and PUBLIC_UMAMI_WEBSITE_ID, or leave both empty.',
+  )
+}
+---
+
+<Default />
+{
+  import.meta.env.PROD && scriptUrl && (
+    <script
+      is:inline
+      defer
+      src={scriptUrl}
+      data-website-id={websiteId}
+      data-domains={hostname}
+      data-do-not-track="true"
+      data-exclude-search="true"
+    />
+  )
+}
+<script>
+  import '../scripts/mermaid'
+</script>

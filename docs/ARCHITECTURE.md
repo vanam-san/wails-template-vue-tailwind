@@ -1,6 +1,6 @@
 # Architecture
 
-Go owns application services and native integrations. Vue owns presentation, form state, and feedback. The example service trims and validates input in Go so validation holds for every caller. The Vue composable also checks blank entries for immediate feedback and guards against duplicate requests.
+Go owns services and native integrations. Vue owns presentation, form state, and feedback.
 
 ```mermaid
 flowchart LR
@@ -12,9 +12,9 @@ flowchart LR
     F --> A
 ```
 
-Wails registers the Go service in `main.go` and its binding generator discovers the exposed methods. At initialization the template renders the actual Go module path into the app-owned wrapper. The generated client follows that module path under `frontend/bindings/` and calls the Wails runtime bundled with the frontend. Regenerate the files after changing the service. Manual edits would be overwritten.
-
-During development Wails proxies the loopback Vite server and watches Go files. Vite handles Vue hot reload. In production, the Wails asset server serves the contents of `frontend/dist/` from the Go executable. The Docker desktop viewer sends native Linux window pixels and input through noVNC. Vite and Wails IPC remain inside the container.
+- **Bindings:** Wails generates a TypeScript client under `frontend/bindings/`, in a path that follows your Go module name. Regenerate it after changing a service. Manual edits are overwritten.
+- **Development:** Wails proxies the local Vite server and watches Go files. Vite reloads Vue changes.
+- **Production:** The executable serves the embedded contents of `frontend/dist/`.
 
 ## Where to make changes
 
@@ -29,14 +29,14 @@ During development Wails proxies the loopback Vite server and watches Go files. 
 
 ## Trace a greeting
 
-1. The form in `HomeView.vue` passes the name to `useGreeting`. The composable clears previous feedback, checks for blank input, and guards against another submission while a request is pending.
-2. The composable calls the app-owned `greet` wrapper. In the generated app, the wrapper imports the binding from `frontend/bindings/<go-module>/greetservice.js`. In TypeScript source, the `.js` extension names the runtime module that the generated TypeScript provides.
-3. The generated binding calls `GreetService.Greet`. Go trims and validates the name again, then returns the greeting or an error. The composable drives the form's response, error, and status from that result.
+1. The form in `HomeView.vue` calls `useGreeting`. The composable clears earlier feedback, rejects blank input, and ignores another submission while a request is pending.
+2. The composable calls the `greet` wrapper, which imports the binding from `frontend/bindings/<go-module>/greetservice.js`. The `.js` extension names the runtime module that the generated TypeScript provides.
+3. The binding calls `GreetService.Greet`. Go trims and validates the name again so the rule holds for every caller, then returns a greeting or an error.
 
-To test the form logic without launching the desktop window, inject a promise-returning function as shown in `useGreeting.test.ts`. The Go tests call the service directly so they can check its behavior independently of the form.
+`useGreeting` takes the greeting call as an argument, so `useGreeting.test.ts` can test the form logic without a desktop window. The Go tests call the service directly.
 
-## State in the sample screens
+## State and components
 
-The Components preferences and Checklist progress stay in Vue memory. The Components tab updates a preview as its controls change. Confirm shows a status message. Tab panels stay mounted when hidden, keeping their state until the webview reloads. The light or dark theme persists through webview local storage after the user selects it.
+The Components and Checklist tabs keep their state in Vue memory. Hidden tabs stay mounted, so their state lasts until the webview reloads. Only a theme the user selects is saved, in the webview's local storage.
 
-The UI wrappers apply Tailwind styles to Reka UI primitives. When editing a wrapper, preserve its forwarded props and events so features such as `v-model`, dialog focus management, and keyboard navigation continue to work.
+The UI components apply Tailwind styles to Reka UI primitives. When you edit one, keep its forwarded props and events. `v-model`, dialog focus, and keyboard navigation depend on them.

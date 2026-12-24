@@ -4,17 +4,17 @@
 
 | Component | Version or constraint | Source |
 | --- | --- | --- |
-| Go | 1.26.0 in the generated module and 1.26.12 in CI and Docker | [Go module template](../go.mod.tmpl), [CI](../.github/workflows/ci.yml), [Dockerfile](../docker/Dockerfile) |
-| Wails | CLI v3.1.0 in CI and Docker. The generated Go requirement uses the initializer's Wails version or a configured local replacement. | [Go module template](../go.mod.tmpl), [CI](../.github/workflows/ci.yml), [Dockerfile](../docker/Dockerfile) |
-| Bun | 1.4.5 | [Frontend manifest](../frontend/package.json), [Dockerfile](../docker/Dockerfile) |
-| Node.js | ^24.0.0 or ^26.0.0 declared. CI and Docker select 26.x without a patch pin. | [Frontend manifest](../frontend/package.json), [CI](../.github/workflows/ci.yml), [Dockerfile](../docker/Dockerfile) |
-| Task | Taskfile schema 3. Wails supplies the platform tasks and CLI integration. | [Taskfile template](../Taskfile.tmpl.yml) |
-| shadcn-vue CLI | 2.9.0 in the on-demand component generation command. The starter ships component source and a local stylesheet. | [Development guide](../docs/DEVELOPMENT.md), [stylesheet](../frontend/src/vendor/shadcn-vue.css) |
-| Dependency checks | govulncheck v1.10.0, Syft v1.57.2, and Bun's bundled audit command | [CI](../.github/workflows/ci.yml) |
-| Template schema validation | check-jsonschema 0.35.0. CI retrieves the schema at the Wails CLI tag. | [CI](../.github/workflows/ci.yml) |
-| Docker base images | node:26-trixie-slim, oven/bun:1.4.5, golang:1.26.12-trixie. Image digests are unspecified. | [Dockerfile](../docker/Dockerfile) |
-| Linux desktop and packaging | GTK 4 and WebKitGTK 6.0 APIs. NSIS, noVNC, Xvfb, and the other apt packages use the available Debian versions. | [Dockerfile](../docker/Dockerfile), [Compose](../compose.yml) |
-| CI runners | ubuntu-24.04, windows-latest, and macos-latest. Runner image revisions are unspecified. | [CI](../.github/workflows/ci.yml) |
+| Go | 1.26.0 in the generated module and 1.26.12 in CI and Docker | [Go module template](../../go.mod.tmpl), [CI](../../.github/workflows/ci.yml), [Dockerfile](../../docker/Dockerfile) |
+| Wails | CLI v3.1.0 in CI and Docker. The generated Go requirement uses the initializer's Wails version or a configured local replacement. | [Go module template](../../go.mod.tmpl), [CI](../../.github/workflows/ci.yml), [Dockerfile](../../docker/Dockerfile) |
+| Bun | 1.4.5 | [Frontend manifest](../../frontend/package.json), [Dockerfile](../../docker/Dockerfile) |
+| Node.js | ^24.0.0 or ^26.0.0 declared. CI and Docker select 26.x without a patch pin. | [Frontend manifest](../../frontend/package.json), [CI](../../.github/workflows/ci.yml), [Dockerfile](../../docker/Dockerfile) |
+| Task | Taskfile schema 3. Wails supplies the platform tasks and CLI integration. | [Taskfile template](../../Taskfile.tmpl.yml) |
+| shadcn-vue CLI | 2.9.0 in the on-demand component generation command. The starter ships component source and a local stylesheet. | [Development guide](../DEVELOPMENT.md), [stylesheet](../../frontend/src/vendor/shadcn-vue.css) |
+| Dependency checks | govulncheck v1.10.0, Syft v1.57.2, and Bun's bundled audit command | [CI](../../.github/workflows/ci.yml) |
+| Template schema validation | check-jsonschema 0.35.0. CI retrieves the schema at the Wails CLI tag. | [CI](../../.github/workflows/ci.yml) |
+| Docker base images | node:26-trixie-slim, oven/bun:1.4.5, golang:1.26.12-trixie. Image digests are unspecified. | [Dockerfile](../../docker/Dockerfile) |
+| Linux desktop and packaging | GTK 4 and WebKitGTK 6.0 APIs. NSIS, noVNC, Xvfb, and the other apt packages use the available Debian versions. | [Dockerfile](../../docker/Dockerfile), [Compose](../../compose.yml) |
+| CI runners | ubuntu-24.04, windows-latest, and macos-latest. Runner image revisions are unspecified. | [CI](../../.github/workflows/ci.yml) |
 
 ### GitHub Actions
 
@@ -24,10 +24,12 @@ the tag at run time.
 | Action | Reference |
 | --- | --- |
 | actions/checkout | v7 |
+| actions/deploy-pages | v5 |
 | actions/download-artifact | v8 |
 | actions/setup-go | v7 |
 | actions/setup-node | v7 |
 | actions/upload-artifact | v7 |
+| actions/upload-pages-artifact | v5 |
 | anchore/sbom-action | v0 |
 | oven-sh/setup-bun | v2 |
 | peter-evans/create-pull-request | v8 |
@@ -35,9 +37,9 @@ the tag at run time.
 
 ## Frontend dependencies
 
-The [manifest](../frontend/package.json) declares exact versions for every
+The [manifest](../../frontend/package.json) declares exact versions for every
 direct dependency. The resolved versions below come from the
-[Bun lockfile](../frontend/bun.lock), which also records the full transitive
+[Bun lockfile](../../frontend/bun.lock), which also records the full transitive
 graph and platform-specific packages. The manifest also overrides two
 transitive lint-tool dependencies to patched versions: cross-spawn 7.1.2 and
 minimatch 11.0.13.
@@ -66,10 +68,28 @@ minimatch 11.0.13.
 | devDependencies | vue-eslint-parser | 10.4.0 | 10.4.0 |
 | devDependencies | vue-tsc | 3.3.14 | 3.3.14 |
 
+## Documentation site dependencies
+
+The [site manifest](../../website/package.json) pins Bun 1.4.5 and exact versions for
+every direct dependency. The [site lockfile](../../website/bun.lock) records the
+transitive graph. The manifest also overrides three transitive build dependencies to
+patched versions: css-select 7.0.0, css-what 8.1.0, and domutils 4.1.2.
+
+| Scope | Package | Declared | Resolved |
+| --- | --- | --- | --- |
+| dependencies | @astrojs/markdown-remark | 7.4.0 | 7.4.0 |
+| dependencies | @astrojs/starlight | 0.43.4 | 0.43.4 |
+| dependencies | astro | 7.5.3 | 7.5.3 |
+| dependencies | mermaid | 13.0.0 | 13.0.0 |
+| dependencies | sharp | 0.35.6 | 0.35.6 |
+| devDependencies | @astrojs/check | 0.9.12 | 0.9.12 |
+| devDependencies | starlight-links-validator | 0.27.2 | 0.27.2 |
+| devDependencies | typescript | 5.9.3 | 5.9.3 |
+
 ## Go module checksums
 
-The [Go module template](../go.mod.tmpl) declares Wails as its sole direct
-module requirement. The [checksum template](../go.sum.tmpl) records the
+The [Go module template](../../go.mod.tmpl) declares Wails as its sole direct
+module requirement. The [checksum template](../../go.sum.tmpl) records the
 module versions below. A checksum can describe the full module, its
 go.mod file, or both. Go resolves the final build list when it initializes
 and builds an app.

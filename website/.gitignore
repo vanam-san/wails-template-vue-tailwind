@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+
+# Written by scripts/sync-docs.mjs. Edit the repository Markdown instead.
+/src/content/docs/guides/
+/src/content/docs/reference/
+/src/content/docs/project/
+/src/assets/screenshots/

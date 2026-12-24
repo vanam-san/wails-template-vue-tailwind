@@ -4,6 +4,16 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 
 ## [Unreleased]
 
+### Added
+
+- Add a documentation site built with Astro Starlight and a workflow that deploys it to GitHub Pages. The site supports optional Umami analytics.
+
+### Changed
+
+- Shorten the README, guides, and contributing instructions.
+- Combine the documentation folders. Generated documents moved from `doc/` to `docs/generated/`.
+- Exclude the documentation site from the starter app SBOM.
+
 ## [1.3.0] - 2026-12-13
 
 ### Changed
