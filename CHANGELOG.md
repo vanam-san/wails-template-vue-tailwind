@@ -14,6 +14,10 @@ This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) an
 - Combine the documentation folders. Generated documents moved from `doc/` to `docs/generated/`.
 - Exclude the documentation site from the starter app SBOM.
 
+### Fixed
+
+- Run the code owners update after merges by using a push trigger. GitHub blocks the previous trigger on public repositories.
+
 ## [1.3.0] - 2026-12-13
 
 ### Changed
