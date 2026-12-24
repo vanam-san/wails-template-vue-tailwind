@@ -20,17 +20,18 @@ This matrix applies to template release `v1.3.0`.
 | macOS | `macos-latest` | Universal DMG for Apple silicon and Intel | System WebKit. Native builds require Xcode Command Line Tools. |
 | Linux | `ubuntu-24.04` | Debian 13 amd64 DEB via Docker | GTK4 and WebKitGTK 6.0. Native builds also require a C compiler, pkg-config, and development headers. |
 
-The CI matrix exercises template generation, frontend checks, Go tests, and native builds. See the release guide for manual install, launch, and uninstall checks on target systems. [Build and release](BUILD_AND_RELEASE.md)
+CI covers template generation, frontend checks, Go tests, and native builds. Test installers manually on target systems. [Build and release](BUILD_AND_RELEASE.md#sign-and-test)
 
 ## Dependency updates
 
-Install the Renovate GitHub App for this repository to enable update pull requests. The repository configuration schedules updates and lockfile maintenance weekly. It covers Bun dependencies, GitHub Actions, Docker base images, and explicit Wails, `govulncheck`, and Syft pins. Updates require review before merge. [Renovate configuration](../.github/renovate.json)
+Install the Renovate GitHub App to receive weekly update pull requests for Bun dependencies in `frontend/` and `website/`, GitHub Actions, Docker images, and the Wails, `govulncheck`, and Syft pins. Updates require review. [Renovate configuration](../.github/renovate.json)
 
-Review the Wails CLI, Docker CLI, schema URL, and frontend runtime together when upgrading Wails. The template substitutes the generator version into `go.mod.tmpl`. Regenerate a sample app and review `go.sum.tmpl` when updating Wails. Update this matrix and any affected setup commands when the tested toolchain changes.
+When upgrading Wails, update the CLI, Docker CLI, schema URL, and frontend runtime together. Then regenerate a sample app, review `go.sum.tmpl`, and update this matrix and any affected setup commands.
 
 ## Dependency checks
 
-- `govulncheck ./...` scans the generated app for reachable known Go vulnerabilities on Windows, macOS, and Linux. [Go vulnerability management](https://go.dev/doc/security/vuln/)
-- `bun audit` checks the frontend lockfile against registry advisories on Linux, including development dependencies. Both vulnerability checks can fail CI and run on pushes, pull requests, manual runs, and the weekly schedule. [Bun audit](https://bun.com/docs/pm/cli/audit)
-- The Linux run publishes `starter.cdx.json` and `dependency-licenses.tsv` in the `dependency-inventory` artifact. Syft inventories Go and frontend dependencies visible in the generated app's Linux workspace after the build. The SBOM describes that workspace and can include build-time dependencies. Installer system libraries and dependencies specific to other operating systems may be outside its scope. [Syft catalogers](https://oss.anchore.com/docs/guides/sbom/catalogers/)
-- Review the license inventory for new licenses and entries marked `UNKNOWN`. CI verifies that both ecosystems are present and reports missing license metadata in the run summary. License decisions require maintainer review.
+- `govulncheck ./...` scans for reachable known Go vulnerabilities on Windows, macOS, and Linux.
+- `bun audit` checks the frontend lockfile, including development dependencies, on Linux. Both checks can fail CI, and both also run weekly.
+- The `dependency-inventory` artifact contains a CycloneDX SBOM (`starter.cdx.json`) and `dependency-licenses.tsv`. They cover Go and frontend packages in the Linux workspace, including build-time ones. They may miss installer system libraries and packages specific to other operating systems, and they exclude `website/`. [Syft catalogers](https://oss.anchore.com/docs/guides/sbom/catalogers/)
+- The documentation workflow runs `bun audit` on the `website/` lockfile when the site or its sources change.
+- Maintainers review the license inventory for new licenses and entries marked `UNKNOWN`. CI reports missing license metadata in the run summary.

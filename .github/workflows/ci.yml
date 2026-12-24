@@ -116,6 +116,8 @@ jobs:
         env:
           SYFT_GOLANG_SEARCH_LOCAL_MOD_CACHE_LICENSES: 'true'
           SYFT_JAVASCRIPT_INCLUDE_DEV_DEPENDENCIES: 'true'
+          # The documentation site is not part of the starter app.
+          SYFT_EXCLUDE: './website/**'
         with:
           # The action's bundled Syft version predates Bun lockfile support.
           syft-version: v1.57.2

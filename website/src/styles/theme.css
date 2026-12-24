@@ -1,0 +1,19 @@
+/* Match the starter app's green palette in frontend/src/style.css. */
+:root {
+  --sl-color-accent-low: #25453a;
+  --sl-color-accent: #29775f;
+  --sl-color-accent-high: #a7e5d0;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e0f0e9;
+  --sl-color-accent: #13614d;
+  --sl-color-accent-high: #155740;
+}
+
+pre.mermaid {
+  overflow-x: auto;
+  border: 0;
+  background: transparent;
+}
+

@@ -1,0 +1,54 @@
+---
+title: Wails Vue Tailwind TypeScript
+description: Build desktop apps with a Go backend, Vue 3, TypeScript, Tailwind CSS v4, and editable shadcn-vue components.
+template: splash
+hero:
+  tagline: A Wails v3 template for desktop apps with a Go backend and a Vue frontend you can edit from the first screen.
+  actions:
+    - text: Create your app
+      link: /wails-template-vue-tailwind/getting-started/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/vanam-san/wails-template-vue-tailwind
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components'
+
+![Wails Vue Starter in dark mode showing a greeting returned by the Go service](../../assets/screenshots/starter.jpg)
+
+## What you get
+
+<CardGrid>
+  <LinkCard
+    title="Go services in Vue"
+    description="Call Go methods through generated TypeScript bindings."
+    href="/wails-template-vue-tailwind/features/go-bridge/"
+  />
+  <LinkCard
+    title="Editable components"
+    description="Change the shadcn-vue source that ships in your app."
+    href="/wails-template-vue-tailwind/features/ui-components/"
+  />
+  <LinkCard
+    title="Light and dark themes"
+    description="Follow the system preference and remember the user's choice."
+    href="/wails-template-vue-tailwind/features/theming/"
+  />
+  <LinkCard
+    title="Docker desktop"
+    description="Develop in a Linux window that opens in your browser."
+    href="/wails-template-vue-tailwind/features/docker-development/"
+  />
+  <LinkCard
+    title="Installers"
+    description="Package for Windows, Debian, and macOS."
+    href="/wails-template-vue-tailwind/features/installers/"
+  />
+  <LinkCard
+    title="Checks and security"
+    description="Run native builds, vulnerability scans, and an SBOM in CI."
+    href="/wails-template-vue-tailwind/features/ci-and-security/"
+  />
+</CardGrid>

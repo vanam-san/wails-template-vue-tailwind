@@ -1,23 +1,46 @@
 # Generated technical log
 
-All 20 commits available from repository refs and HEAD are covered newest first,
+All 22 commits available from repository refs and HEAD are covered newest first,
 after the uncommitted working-tree snapshot.
 The checkout is not shallow. The last entry is the root commit.
 
-Three commits on the merged `feat/shadcn-vue-components` branch are pre-merge
-copies and are not listed separately. ba8b1cf74e21de0fabfc68a32c4e5ac390f662a2
+Four pre-merge commits are not listed separately. On the merged
+`feat/shadcn-vue-components` branch, ba8b1cf74e21de0fabfc68a32c4e5ac390f662a2
 and d9eb4e41af856a527c629d3f0522437644b9281a were rebase-merged into `master`
-as the two commits below. 65b98d2 is the first version of the release
-preparation snapshot.
+as the two commits below. 65b98d2 is the first version of the v1.3.0 release
+preparation, and f9c14721f6abaf62c66f2b622ff949b3718808f7 has the same tree as
+e299b359af537394c1fda23375591c019e1ac8f5.
 
 Git status codes use the format from git diff-tree. A means added, M means modified, and D means deleted.
 
-## Working-tree snapshot: v1.3.0 release preparation
+## Working-tree snapshot: documentation site
+
+Moves the generated documents from `doc/` to `docs/generated/`. Adds an Astro
+Starlight site that builds its guides from the repository Markdown, a workflow
+that deploys it to GitHub Pages, and optional Umami analytics. Shortens the
+README, guides, and contributing instructions. Excludes the
+site from the starter app SBOM. The commit ID is assigned after this file is
+written.
+
+- `A` `.github/workflows/docs.yml`
+- `M` `.github/workflows/ci.yml`
+- `M` `AGENTS.md`
+- `M` `CHANGELOG.md`
+- `M` `CONTRIBUTING.md`
+- `M` `README.md`
+- `M` `docs/ARCHITECTURE.md`
+- `M` `docs/BUILD_AND_RELEASE.md`
+- `M` `docs/COMPATIBILITY.md`
+- `M` `docs/DECISIONS.md`
+- `M` `docs/DEVELOPMENT.md`
+- `R` `doc/` to `docs/generated/` (4 files)
+- `A` `website/`
+
+## e299b359af537394c1fda23375591c019e1ac8f5
 
 Sets the template version to v1.3.0, points the README release link and
 initialization tag at v1.3.0, moves the unreleased changelog entries into a
-dated 1.3.0 section, and adds the release to the generated release log. The
-commit ID is assigned after this file is written.
+dated 1.3.0 section, and adds the release to the generated release log.
 
 - M CHANGELOG.md
 - M README.md

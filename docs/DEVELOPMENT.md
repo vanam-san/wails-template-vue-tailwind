@@ -1,19 +1,19 @@
 # Development
 
-## Set up
+## Develop the template
 
-Use the [README quick start](../README.md#create-your-own-app) to generate an app directly from GitHub. The steps below cover Docker and development from a local checkout.
+To create an app from the published template, use the [quick start](../README.md#create-your-own-app). The steps below generate one from a local checkout.
 
-### Prepare a local template snapshot
+### Prepare a local snapshot
 
-Install Git and open a terminal in the folder containing `template.yaml`. To get a local copy, clone the repository.
+Clone the repository and open a terminal in it.
 
 ```sh
 git clone https://github.com/vanam-san/wails-template-vue-tailwind.git
 cd wails-template-vue-tailwind
 ```
 
-Run the block for your shell from that folder. It creates `wails-starter-workspace` beside the repository and copies the source into `template-ts`, using Git's list of source files to leave `.git/` and ignored build files behind. If `wails-starter-workspace` already exists, change that name in the first command. Keep this terminal open for the Docker or native steps so the path variables are available.
+Then run the block for your shell. It copies the source files, without `.git/` or ignored files, to `wails-starter-workspace/template-ts` beside the repository. If that workspace exists, change its name in the first command. Keep the terminal open, because later steps use its path variables.
 
 **Windows PowerShell**
 
@@ -39,8 +39,8 @@ git ls-files -z --cached --others --exclude-standard | tar -cf - --null -T - | t
 
 ### Run with Docker
 
-1. Install and start [Docker with Compose](https://docs.docker.com/get-docker/). Check that `docker compose version` runs in your terminal. On Windows, use Docker Desktop in Linux container mode. On Linux, if your user or group ID differs from 1000, run `export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"` before building so the container can write to your workspace.
-2. Build the development image and generate the starter. The commands below work in the same terminal where you prepared the snapshot. The first build downloads the development tools and can take a few minutes.
+1. Install and start [Docker with Compose](https://docs.docker.com/get-docker/). On Windows, use Linux container mode. On Linux, if your user or group ID is not 1000, run `export LOCAL_UID="$(id -u)" LOCAL_GID="$(id -g)"` before building so the container can write to your workspace.
+2. Build the development image and generate the app. The first build can take a few minutes.
 
    ```sh
    cd "$TemplateSource"
@@ -48,14 +48,14 @@ git ls-files -z --cached --others --exclude-standard | tar -cf - --null -T - | t
    docker run --rm --mount "type=bind,source=$TemplateSource,target=/template-ts,readonly" --mount "type=bind,source=$ProjectRoot,target=/projects" wails-vue-toolchain wails3 init -d /projects -n WailsVueStarter -t /template-ts -mod example.org/wails/starter -productname "Wails Vue Starter"
    ```
 
-3. Enter the **generated app** and start its development desktop.
+3. Start the generated app.
 
    ```sh
    cd "$ProjectRoot/WailsVueStarter"
    docker compose up --build
    ```
 
-4. Open the [local desktop viewer](http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale). Wait until the window shows **Wails + Vue Starter**, enter a name, and select **Greet from Go**. Edit the files in `WailsVueStarter` on your host to see changes in the window. Press Ctrl+C in the terminal to stop the session, or run `docker compose down` from the generated app folder.
+4. Open the [desktop viewer](http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale), enter a name, and select **Greet from Go**. Edits to `WailsVueStarter` on your host appear in the window. Press Ctrl+C to stop, or run `docker compose down` from the app folder.
 
 ### Run natively from a local checkout
 
@@ -90,7 +90,7 @@ git ls-files -z --cached --others --exclude-standard | tar -cf - --null -T - | t
    wails3 doctor
    ```
 
-3. From the same terminal where you prepared the snapshot, generate the app and launch the native Wails window.
+3. In the same terminal, generate and start the app.
 
    ```sh
    cd "$ProjectRoot"
@@ -99,13 +99,13 @@ git ls-files -z --cached --others --exclude-standard | tar -cf - --null -T - | t
    wails3 dev
    ```
 
-   The first run installs frontend dependencies and generates bindings. When the window opens, enter a name and select **Greet from Go**. Press Ctrl+C in the terminal to stop the session.
+   The first run installs dependencies and generates bindings. Press Ctrl+C to stop.
 
-Replace `example.org/wails/starter` with your own Go module path when starting a real app. The local `template-ts` snapshot selects TypeScript bindings automatically in Wails v3.1.0. You can also run `wails3 generate bindings -ts` explicitly from the generated app folder.
+Replace `example.org/wails/starter` with your own Go module path when starting a real app.
 
 ## Checks
 
-From the generated root:
+From the generated app root:
 
 ```sh
 wails3 generate bindings -ts
@@ -121,13 +121,15 @@ go test ./...
 go vet ./...
 ```
 
-Build the frontend before testing Go since its output is embedded. Use `gofmt -w` on Go files and run `bun run format` from `frontend/` to format frontend files. For Docker, prefix an app-root command with `docker compose run --rm dev` and a frontend command with `docker compose run --rm --workdir /workspace/frontend dev`. Stop the development session before running build commands that rewrite bindings or `frontend/dist`.
+Build the frontend before testing Go, because Go embeds its output. To fix formatting, use `gofmt -w` for Go and `bun run format` in `frontend/`.
+
+In Docker, prefix app-root commands with `docker compose run --rm dev` and frontend commands with `docker compose run --rm --workdir /workspace/frontend dev`. Stop the development session before running a build.
 
 ## Extend the app
 
-Put app screens in `frontend/src/views/`, shared UI in `frontend/src/components/`, and stateful Vue logic in composables when it can be tested or shared independently. Use `<script setup lang="ts">` with types for component props and emits.
+Put screens in `frontend/src/views/`, shared UI in `frontend/src/components/`, and stateful logic in composables. Use `<script setup lang="ts">` with typed props and emits.
 
-Add a public method to the Go service, or register a new service in `main.go`. Run `wails3 generate bindings -ts` in the app root and call the generated method through a wrapper in `frontend/src/services/`. Review the generated module directory when changing `go.mod` and update wrapper imports to match. Keep validation and native operations in Go.
+To call new Go code, add a public method to the service or register another service in `main.go`. Run `wails3 generate bindings -ts` in the app root, then call the method through a wrapper in `frontend/src/services/`. If you change the module name in `go.mod`, update the wrapper imports to match.
 
 To add a shadcn-vue component, run this command from `frontend/`:
 
@@ -135,4 +137,4 @@ To add a shadcn-vue component, run this command from `frontend/`:
 bunx shadcn-vue@2.9.0 add dialog
 ```
 
-The container equivalent is `docker compose run --rm --workdir /workspace/frontend dev bunx shadcn-vue@2.9.0 add dialog`. The app builds with a local copy of the shadcn-vue Tailwind stylesheet, so the CLI is only needed when generating components. Keep the local stylesheet import if the CLI rewrites it. Review the component source, dependency changes, and lockfile before committing. If the CLI adds a hosted font import, remove it to keep the starter usable offline.
+The app builds with a local copy of the shadcn-vue stylesheet, so you only need the CLI to add components. Keep the local stylesheet import if the CLI rewrites it, and remove any hosted font import it adds so the app works offline. Review the source and lockfile changes before committing.
