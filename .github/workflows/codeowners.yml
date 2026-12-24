@@ -1,9 +1,10 @@
 name: Update code owners
 
 on:
-  pull_request_target:
+  # Merged pull requests push to master. GitHub blocks pull_request_target on public
+  # repositories by default.
+  push:
     branches: [master]
-    types: [closed]
   workflow_dispatch:
 
 permissions:
@@ -17,8 +18,7 @@ jobs:
   update:
     if: >-
       github.repository == 'vanam-san/wails-template-vue-tailwind' &&
-      (github.event.pull_request.merged == true ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'))
+      github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     permissions:
       contents: write

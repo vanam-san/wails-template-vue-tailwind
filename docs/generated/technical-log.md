@@ -1,26 +1,36 @@
 # Generated technical log
 
-All 22 commits available from repository refs and HEAD are covered newest first,
+All 24 commits available from repository refs and HEAD are covered newest first,
 after the uncommitted working-tree snapshot.
 The checkout is not shallow. The last entry is the root commit.
 
-Four pre-merge commits are not listed separately. On the merged
+Five pre-merge commits are not listed separately. On the merged
 `feat/shadcn-vue-components` branch, ba8b1cf74e21de0fabfc68a32c4e5ac390f662a2
 and d9eb4e41af856a527c629d3f0522437644b9281a were rebase-merged into `master`
 as the two commits below. 65b98d2 is the first version of the v1.3.0 release
 preparation, and f9c14721f6abaf62c66f2b622ff949b3718808f7 has the same tree as
-e299b359af537394c1fda23375591c019e1ac8f5.
+e299b359af537394c1fda23375591c019e1ac8f5. 39045c68868e5211828bb93012013836288a16a0 was
+rebase-merged as 47e3e6c7a2d6ca4b13db4caffd2d2d44e41727cf.
 
 Git status codes use the format from git diff-tree. A means added, M means modified, and D means deleted.
 
-## Working-tree snapshot: documentation site
+## Working-tree snapshot: code owners trigger
+
+Runs the code owners update on pushes to `master` because GitHub blocks
+`pull_request_target` on public repositories by default. The commit ID is
+assigned after this file is written.
+
+- `M` `.github/workflows/codeowners.yml`
+- `M` `CHANGELOG.md`
+- `M` `docs/generated/technical-log.md`
+
+## 47e3e6c7a2d6ca4b13db4caffd2d2d44e41727cf
 
 Moves the generated documents from `doc/` to `docs/generated/`. Adds an Astro
 Starlight site that builds its guides from the repository Markdown, a workflow
 that deploys it to GitHub Pages, and optional Umami analytics. Shortens the
 README, guides, and contributing instructions. Excludes the
-site from the starter app SBOM. The commit ID is assigned after this file is
-written.
+site from the starter app SBOM.
 
 - `A` `.github/workflows/docs.yml`
 - `M` `.github/workflows/ci.yml`
